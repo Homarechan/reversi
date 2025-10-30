@@ -109,6 +109,21 @@ impl Board {
         }
         true
     }
+
+    pub fn get_scores(&self) -> (usize, usize) {
+        let mut black_score = 0;
+        let mut white_score = 0;
+        for y in 0..8 {
+            for x in 0..8 {
+                match self.get_piece(x, y) {
+                    Piece::Black => black_score += 1,
+                    Piece::White => white_score += 1,
+                    _ => {}
+                }
+            }
+        }
+        (black_score, white_score)
+    }
 }
 
 impl fmt::Display for Board {
