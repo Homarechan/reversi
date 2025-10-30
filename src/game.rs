@@ -45,11 +45,7 @@ impl Game {
             // Otherwise, check if the current player has valid moves
             if self.get_valid_moves_for(self.current_player).is_empty() {
                 // No valid moves for either player, the game is over
-                let scores = self.get_scores();
-                println!(
-                    "Game over! Final scores - Black: {}, White: {}",
-                    scores.0, scores.1
-                );
+                self.game_over();
                 return;
             }
             println!(
@@ -84,5 +80,13 @@ impl Game {
         self.board.make_move(mov, self.current_player.to_piece());
         self.switch_player();
         true
+    }
+
+    fn game_over(&self) {
+        let scores = self.get_scores();
+        println!(
+            "Game over! Final scores - Black: {}, White: {}",
+            scores.0, scores.1
+        );
     }
 }
